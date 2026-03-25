@@ -1,0 +1,169 @@
+{
+    "agent": {
+        "__class__": "<class 'agents.sp_perdqn_adaptive.AdaptiveSPPERDQNAgent'>",
+        "adaptive_polarization": true,
+        "alpha": 0.6,
+        "apply_phi_after": -1,
+        "batch_size": 64,
+        "beta": 0.4,
+        "crisp": false,
+        "crisp_threshold": 0.1,
+        "device": "cuda:best",
+        "double": true,
+        "double_phi": true,
+        "dynamic_threshold": false,
+        "eps_decay": 0.995,
+        "eps_min": 0.01,
+        "eps_start": 1.0,
+        "gamma": 0.99,
+        "lambda_base": 5.0,
+        "lambda_max": 20.0,
+        "loss_function": "l2",
+        "memory_capacity": 15000,
+        "model": {
+            "attention_layer": {
+                "dropout_factor": 0,
+                "feature_size": 64,
+                "heads": 2,
+                "k_attn": -1,
+                "type": "EgoAttention"
+            },
+            "embedding_layer": {
+                "activation": "RELU",
+                "in": 7,
+                "layers": [
+                    64,
+                    64
+                ],
+                "out": null,
+                "output_activation": null,
+                "reshape": false,
+                "type": "MultiLayerPerceptron"
+            },
+            "in": 35,
+            "others_embedding_layer": {
+                "activation": "RELU",
+                "in": 7,
+                "layers": [
+                    64,
+                    64
+                ],
+                "out": null,
+                "output_activation": null,
+                "reshape": false,
+                "type": "MultiLayerPerceptron"
+            },
+            "out": 5,
+            "output_layer": {
+                "activation": "RELU",
+                "in": 64,
+                "layers": [
+                    64,
+                    64
+                ],
+                "out": 5,
+                "output_activation": null,
+                "reshape": false,
+                "type": "MultiLayerPerceptron"
+            },
+            "presence_feature_idx": 0,
+            "self_attention_layer": null,
+            "type": "EgoAttentionNetworkWithVp",
+            "vp_layer": {
+                "activation": "RELU",
+                "in": 64,
+                "layers": [
+                    64,
+                    64
+                ],
+                "out": 5,
+                "output_activate": "SIGMOID",
+                "output_activation": "SIGMOID",
+                "reshape": false,
+                "type": "MultiLayerPerceptron"
+            }
+        },
+        "n_steps": 1,
+        "optimizer": {
+            "k": 5,
+            "lr": 0.0005,
+            "type": "ADAM",
+            "weight_decay": 0
+        },
+        "p_weight": 0.5,
+        "p_weight_a": 10,
+        "phi_weighted_q": false,
+        "risk_sensitivity": 5.0,
+        "target_update": 512,
+        "use_log": true
+    },
+    "env": {
+        "__class__": "<class 'gymnasium.wrappers.order_enforcing.OrderEnforcing'>",
+        "action": {
+            "target_speeds": [
+                0,
+                8,
+                16
+            ],
+            "type": "DiscreteMetaAction"
+        },
+        "centering_position": [
+            0.5,
+            0.6
+        ],
+        "collision_reward": -1,
+        "duration": 11,
+        "high_speed_reward": 0.2,
+        "id": "roundabout-v0",
+        "import_module": "highway_env",
+        "incoming_vehicle_destination": null,
+        "lane_change_reward": -0.05,
+        "manual_control": false,
+        "normalize_reward": false,
+        "observation": {
+            "absolute": false,
+            "features": [
+                "presence",
+                "x",
+                "y",
+                "vx",
+                "vy",
+                "cos_h",
+                "sin_h"
+            ],
+            "features_range": {
+                "vx": [
+                    -20,
+                    20
+                ],
+                "vy": [
+                    -20,
+                    20
+                ],
+                "x": [
+                    -100,
+                    100
+                ],
+                "y": [
+                    -100,
+                    100
+                ]
+            },
+            "normalize": true,
+            "order": "shuffled",
+            "type": "Kinematics"
+        },
+        "offscreen_rendering": false,
+        "other_vehicles_type": "highway_env.vehicle.behavior.IDMVehicle",
+        "policy_frequency": 1,
+        "real_time_rendering": false,
+        "render_agent": true,
+        "right_lane_reward": 0,
+        "scaling": 5.5,
+        "screen_height": 600,
+        "screen_width": 600,
+        "show_trajectories": false,
+        "simulation_frequency": 15
+    },
+    "sim_seed": 0
+}

@@ -1,0 +1,71 @@
+{
+    "__class__": "<class 'agents.trpo_pid_lag.PIDTRPOLagAgent'>",
+    "optimizer": {
+        "type": "ADAM",
+        "lr": 0.0003,
+        "weight_decay": 0
+    },
+    "common": {
+        "type": "EgoAttentionNetwork",
+        "embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "others_embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "self_attention_layer": null,
+        "attention_layer": {
+            "type": "EgoAttention",
+            "feature_size": 64,
+            "heads": 2,
+            "k_attn": -1
+        },
+        "output_layer": null,
+        "in": null,
+        "out": 64
+    },
+    "actor": {
+        "type": "MultiLayerPerceptron",
+        "layers": [64, 64],
+        "reshape": false,
+        "in": 64,
+        "out": null
+    },
+    "critic": {
+        "type": "MultiLayerPerceptron",
+        "layers": [64, 64],
+        "reshape": false,
+        "in": 64,
+        "out": 1
+    },
+    "cost_critic": {
+        "type": "MultiLayerPerceptron",
+        "layers": [64, 64],
+        "reshape": false,
+        "in": 64,
+        "out": 1
+    },
+    
+    "gamma": 0.99,
+    "lambd": 0.95,
+    "T_horizon": 1024,
+    "batch_size": 128, 
+    
+    "target_kl": 0.015,
+    "damping_coeff": 0.1,
+    "cg_steps": 15,
+    "max_backtrack": 10,
+    "shrink_factor": 0.8,
+    
+    "cost_limit": 0.08,
+    "penalty_init": 0.5,
+    "pid_kp": 0.05,
+    "pid_ki": 0.001,
+    "pid_kd": 0.05
+}

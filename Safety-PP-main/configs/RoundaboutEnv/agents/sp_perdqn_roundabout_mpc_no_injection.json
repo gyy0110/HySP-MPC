@@ -1,0 +1,88 @@
+{
+    "__class__": "<class 'agents.sp_perdqn_roundabout_mpc_no_injection.SPPERDQNRoundaboutMPCAgentNoInjection'>",
+    "optimizer": {
+        "type": "ADAM",
+        "lr": 0.0005,
+        "weight_decay": 0
+    },
+    "gamma": 0.99,
+    "n_steps": 1,
+    "batch_size": 64,
+    "memory_capacity": 15000,
+    "target_update": 512,
+    "eps_start": 1.0,
+    "eps_decay": 0.999,
+    "eps_min": 0.1,
+    "double": true,
+    "p_weight": 0.5,
+    "p_weight_a": 2.0,
+    "use_log": true,
+    "double_phi": false,
+    "crisp": true,
+    "crisp_threshold": 0.1,
+    "dynamic_threshold": false,
+    "apply_phi_after": 1000,
+    "phi_weighted_q": false,
+    
+    "loss_function": "smooth_l1",
+
+    "//_COMMENT_ADAPTIVE": "--- Optimized Adaptive Polarization ---",
+    "adaptive_polarization": true,
+    "lambda_base": 2.0,
+    "lambda_max": 20.0,
+    
+    "//_COMMENT_MPC": "--- Robust MPC Parameters ---",
+    "use_inspector": true,
+    "mpc_horizon": 2.0,
+    "mpc_dt": 0.2,
+    "mpc_latency": 0.2,
+    "safe_dist_lon": 5.0,
+    "safe_dist_lat": 2.0,
+    "max_braking": 6.0,
+    
+    "//_COMMENT_DYNAMIC_RSS": "--- Relaxed Merging Assumptions ---",
+    "other_braking_strict": 4.0,
+    "other_braking_merge": 0.5,
+    
+    "//_COMMENT_FLAGS": "--- Feature Flags ---",
+    "check_terminal": true,
+    "assume_worst_case": true,
+    "mpc_smoothness": true,
+
+    "model": {
+        "type": "KANEgoAttentionNetworkWithVp",
+        "embedding_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3,
+            "in": 7
+        },
+        "others_embedding_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3,
+            "in": 7
+        },
+        "self_attention_layer": null,
+        "attention_layer": {
+            "type": "EgoAttention",
+            "feature_size": 64,
+            "heads": 2,
+            "dropout_factor": 0
+        },
+        "output_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3
+        },
+        "vp_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3
+        }
+    }
+}

@@ -1,0 +1,109 @@
+{
+    "__class__": "<class 'agents.sp_trpo.SPTRPOAgent'>",
+    
+    "optimizer": {
+        "type": "ADAM",
+        "lr": 0.0003,
+        "weight_decay": 0
+    },
+
+    "actor": {
+        "type": "EgoAttentionNetwork",
+        "in": null,  
+        "out": null, 
+        "embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "others_embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "self_attention_layer": null, 
+        "attention_layer": { 
+            "type": "EgoAttention",
+            "feature_size": 64, 
+            "heads": 2,
+            "k_attn": -1
+        },
+        "output_layer": { 
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "output_activate": "SOFTMAX",
+            "output_activation": "SOFTMAX"
+        }
+    },
+
+    "critic_vp": {
+        "type": "EgoAttentionNetworkWithVp",
+        "in": null,
+        "out": null,
+        "embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "others_embedding_layer": {
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false,
+            "in": 7
+        },
+        "self_attention_layer": null,
+        "attention_layer": { 
+            "type": "EgoAttention",
+            "feature_size": 64, 
+            "heads": 2,
+            "k_attn": -1
+        },
+        "output_layer": { 
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64],
+            "reshape": false
+        },
+        "vp_layer": { 
+            "type": "MultiLayerPerceptron",
+            "layers": [64, 64], 
+            "reshape": false,
+            "output_activate": "SIGMOID",
+            "output_activation": "SIGMOID" 
+        }
+    },
+
+    "memory": {
+        "memory_capacity": 50000,
+        "n_steps": 1,
+        "gamma": 0.99,
+        "alpha": 0.6,
+        "beta": 0.4 
+    },
+    
+    "gamma": 0.99,
+    "lambd": 0.95,
+    "loss_function": "l2",
+    
+    "T_horizon": 4096,
+    
+    "target_kl": 0.01,
+    "damping_coeff": 0.1,
+    "cg_steps": 10,
+    "max_backtrack": 10,
+    "shrink_factor": 0.8,
+    
+    "p_weight_a": 2.0,
+    "use_log": true,
+    "apply_phi_after": 20000, 
+    
+    "critic_update_iters": 80, 
+    "critic_batch_size": 256,  
+    "target_update_tau": 0.005,
+    "critic_grad_clip": 1.0,
+    "warmup_steps": 4096,
+    "warmup_random_policy": true
+}

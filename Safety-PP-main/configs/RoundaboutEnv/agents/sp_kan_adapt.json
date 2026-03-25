@@ -1,0 +1,69 @@
+{
+    "__class__": "<class 'agents.sp_kan_adapt.SPKANAdaptiveAgent'>",
+    "optimizer": {
+        "type": "ADAM",
+        "lr": 0.0005,
+        "weight_decay": 0
+    },
+    "kan_reg_coeff": 0.01,
+    "adaptive_polarization": true,
+    "lambda_base": 5.0,
+    "lambda_max": 25.0,
+    "risk_sensitivity": 5.0,
+    "loss_function": "l2",
+    "model": {
+        "type": "KANEgoAttentionNetworkWithVp",
+        "embedding_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3,
+            "in": 7
+        },
+        "others_embedding_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3,
+            "in": 7
+        },
+        "attention_layer": {
+            "type": "EgoAttention",
+            "feature_size": 64,
+            "heads": 2,
+            "k_attn": -1
+        },
+        "output_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3
+        },
+        "vp_layer": {
+            "type": "KAN",
+            "layers": [64, 64],
+            "grid_size": 5,
+            "spline_order": 3
+        }
+    },
+    "gamma": 0.99,
+    "n_steps": 3,
+    "batch_size": 64,
+    "memory_capacity": 15000,
+    "target_update": 256,
+    "eps_start": 1.0,
+    "eps_decay": 0.995,
+    "eps_min": 0.01,
+    "double": true,
+    "p_weight": 0.5,
+    "p_weight_a": 10,
+    "use_log": true,
+    "double_phi": true,
+    "crisp": false,
+    "crisp_threshold": 0.1,
+    "dynamic_threshold": false,
+    "alpha": 0.6,
+    "beta": 0.4,
+    "phi_weighted_q": false,
+    "apply_phi_after": 1
+}
