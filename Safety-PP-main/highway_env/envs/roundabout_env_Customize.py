@@ -19,7 +19,7 @@ class RoundaboutEnv_Customize(AbstractEnv):
         },
         "medium": {
             "incoming": [(5.0, 8.0), (25.0, 8.0)],
-            "ring": [-20.0, 0.0, 20.0],
+            "ring": [-20.0, 20.0],
             "entry": [50.0, 70.0],
         },
         "high": {
